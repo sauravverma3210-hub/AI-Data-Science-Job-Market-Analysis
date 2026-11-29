@@ -1,0 +1,274 @@
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    city VARCHAR(50),
+    state VARCHAR(50),
+    signup_date DATE,
+    age INT
+);
+
+INSERT INTO customers VALUES
+(1, 'Rahul', 'Delhi', 'Delhi', '2024-01-10', 24),
+(2, 'Aman', 'Mumbai', 'Maharashtra', '2024-02-15', 28),
+(3, 'Priya', 'Patna', 'Bihar', '2024-03-20', 22),
+(4, 'Sneha', 'Bangalore', 'Karnataka', '2024-04-12', 26),
+(5, 'Rohit', 'Pune', 'Maharashtra', '2024-05-05', 30),
+(6, 'Anjali', 'Jaipur', 'Rajasthan', '2024-06-18', 23),
+(7, 'Vikash', 'Patna', 'Bihar', '2024-07-22', 27),
+(8, 'Neha', 'Delhi', 'Delhi', '2024-08-11', 25),
+(9, 'Karan', 'Chennai', 'Tamil Nadu', '2024-09-01', 32),
+(10, 'Pooja', 'Lucknow', 'Uttar Pradesh', '2024-10-14', 21);
+
+
+     CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(50),
+    category VARCHAR(50),
+    price NUMERIC(10,2),
+    stock INT
+);
+
+INSERT INTO products VALUES
+(101, 'Laptop', 'Electronics', 55000, 20),
+(102, 'Mobile', 'Electronics', 25000, 50),
+(103, 'Headphones', 'Accessories', 2000, 100),
+(104, 'Keyboard', 'Accessories', 1500, 70),
+(105, 'Mouse', 'Accessories', 800, 120),
+(106, 'Chair', 'Furniture', 5000, 30),
+(107, 'Table', 'Furniture', 8000, 15),
+(108, 'Monitor', 'Electronics', 15000, 25),
+(109, 'Smartwatch', 'Electronics', 4000, 40),
+(110, 'Backpack', 'Fashion', 1200, 60);
+   
+
+      
+     CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    customer_id INT REFERENCES customers(customer_id),
+    order_date DATE,
+    order_status VARCHAR(30)
+);
+
+INSERT INTO orders VALUES
+(1001, 1, '2025-01-10', 'Delivered'),
+(1002, 2, '2025-01-12', 'Delivered'),
+(1003, 3, '2025-01-15', 'Cancelled'),
+(1004, 1, '2025-02-01', 'Delivered'),
+(1005, 4, '2025-02-05', 'Pending'),
+(1006, 5, '2025-02-10', 'Delivered'),
+(1007, 6, '2025-02-15', 'Delivered'),
+(1008, 7, '2025-03-01', 'Cancelled'),
+(1009, 8, '2025-03-05', 'Delivered'),
+(1010, 2, '2025-03-10', 'Delivered'),
+(1011, 9, '2025-03-15', 'Pending'),
+(1012, 10, '2025-03-20', 'Delivered'),
+(1013, 3, '2025-04-01', 'Delivered'),
+(1014, 5, '2025-04-05', 'Delivered'),
+(1015, 1, '2025-04-10', 'Pending');
+       
+      CREATE TABLE order_items (
+    item_id INT PRIMARY KEY,
+    order_id INT REFERENCES orders(order_id),
+    product_id INT REFERENCES products(product_id),
+    quantity INT,
+    discount NUMERIC(5,2)
+);
+
+INSERT INTO order_items VALUES
+(1, 1001, 101, 1, 5),
+(2, 1001, 103, 2, 10),
+(3, 1002, 102, 1, 0),
+(4, 1002, 105, 2, 5),
+(5, 1003, 104, 1, 0),
+(6, 1004, 101, 1, 10),
+(7, 1004, 108, 1, 5),
+(8, 1005, 106, 2, 0),
+(9, 1006, 107, 1, 10),
+(10, 1006, 103, 3, 5),
+(11, 1007, 109, 2, 0),
+(12, 1008, 110, 2, 10),
+(13, 1009, 102, 1, 5),
+(14, 1009, 103, 1, 0),
+(15, 1010, 101, 1, 5),
+(16, 1010, 105, 3, 10),
+(17, 1011, 108, 2, 0),
+(18, 1012, 110, 1, 0),
+(19, 1013, 102, 2, 5),
+(20, 1013, 109, 1, 10),
+(21, 1014, 106, 1, 5),
+(22, 1014, 104, 2, 0),
+(23, 1015, 107, 1, 0),
+(24, 1015, 103, 2, 5);
+
+     CREATE TABLE payments (
+    payment_id INT PRIMARY KEY,
+    order_id INT REFERENCES orders(order_id),
+    payment_date DATE,
+    payment_method VARCHAR(30),
+    amount NUMERIC(10,2),
+    payment_status VARCHAR(30)
+);
+
+INSERT INTO payments VALUES
+(501, 1001, '2025-01-10', 'UPI', 58500, 'Completed'),
+(502, 1002, '2025-01-12', 'Card', 26520, 'Completed'),
+(503, 1003, '2025-01-15', 'UPI', 1500, 'Failed'),
+(504, 1004, '2025-02-01', 'Card', 66500, 'Completed'),
+(505, 1005, '2025-02-05', 'UPI', 10000, 'Pending'),
+(506, 1006, '2025-02-10', 'Net Banking', 14700, 'Completed'),
+(507, 1007, '2025-02-15', 'UPI', 8000, 'Completed'),
+(508, 1008, '2025-03-01', 'Card', 2160, 'Failed'),
+(509, 1009, '2025-03-05', 'UPI', 26000, 'Completed'),
+(510, 1010, '2025-03-10', 'Card', 59660, 'Completed'),
+(511, 1011, '2025-03-15', 'UPI', 30000, 'Pending'),
+(512, 1012, '2025-03-20', 'UPI', 1200, 'Completed'),
+(513, 1013, '2025-04-01', 'Card', 51300, 'Completed'),
+(514, 1014, '2025-04-05', 'UPI', 14000, 'Completed'),
+(515, 1015, '2025-04-10', 'Card', 8000, 'Pending');
+
+    select * from customers;
+
+   select * from products;
+
+   select * from orders;
+select * from order_items;
+
+select * from payments;
+
+  -- Display customer names along with their order IDs.
+  select C.customer_name
+
+
+
+
+
+
+select * from customers;
+
+   select * from products;
+
+   select * from orders;
+select * from order_items;
+
+select * from payments;
+
+  -- Display customer names along with their order IDs.
+  select C.customer_name , O.order_id from customers C 
+  inner join orders O
+  on C.customer_id=O.customer_id;
+
+
+    -- 2.Display product names with their respective order IDs.
+
+      select P.product_name, O.order_id from products P 
+	  inner join order_items O
+	  on P.product_id=O.product_id;
+
+      -- # 3. Find customers who have never placed an order.
+	  select C.customer_name, O.order_id from customers C 
+	  left join orders O
+	  on C.customer_id=O.customer_id
+	  where O.customer_id  is null;
+
+
+	  -- Q. Find the total revenue generated by each product category.
+         select sum(price) as cat_total_revenue, category from products
+		 group by category;
+
+	   -- Q. Find the top 3 customers based on the number of orders placed.
+	   
+           select C.customer_name,C.customer_id,count(O.order_id) as order_count from customers C 
+		   inner join orders O
+		   on C.customer_id=O.customer_id
+		   group by C.customer_id
+		   order by count(O.order_id) desc 
+		   limit 3;
+
+          -- Q. Find categories where the total stock quantity is greater than 100.
+		  select category,sum(stock) as stock_quantity from products
+		    group by category
+			 having sum(stock)>100;
+
+	    -- Q. Calculate the average order value for each customer.
+		
+      
+          -- Q. Find customers whose total number of orders is greater than the overall average orders per customer.
+               select * from orders;
+
+			   select  count(distinct customer_id) as total_customer
+			   ,count(order_id) as total_order,
+			   count(order_id)/count(distinct customer_id)::float as avg_order_pr_customer 
+			   from orders;
+
+
+			     select  
+			   count(order_id)/count(distinct customer_id)::float as avg_order_pr_customer 
+			   from orders
+			   group by customer_id
+			   having count(order_id)/count(distinct customer_id)::float > select 
+
+
+			   -- Q. Find the total quantity sold for each product.
+			   select * from order_items;
+
+			   select product_id , sum(quantity) as total_quantity from order_items
+			   group by product_id
+			   order by total_quantity desc;
+
+			   -- Q. Find the category generating the highest revenue.
+			   select * from products;
+
+			   select category, sum(price) as cat_revenue from products
+			    group by category
+				order by cat_revenue desc
+				limit 1;
+				   
+
+			   
+
+			   
+
+			    
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
